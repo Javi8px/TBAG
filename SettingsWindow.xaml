@@ -1,0 +1,234 @@
+<Window
+    x:Class="TBAG.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Background="#FF202020">
+        <Grid.Resources>
+            <SolidColorBrush x:Key="WindowBg" Color="#FF202020" />
+            <SolidColorBrush x:Key="TextPrimary" Color="#FFF3F3F3" />
+            <SolidColorBrush x:Key="TextSecondary" Color="#FFB8B8B8" />
+            <SolidColorBrush x:Key="TextMuted" Color="#AAFFFFFF" />
+            <SolidColorBrush x:Key="TextFaint" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="ItemText" Color="#E6FFFFFF" />
+            <SolidColorBrush x:Key="Dot" Color="#80FFFFFF" />
+            <SolidColorBrush x:Key="CardBg" Color="#FF2B2B2B" />
+            <SolidColorBrush x:Key="CardBorder" Color="#14FFFFFF" />
+            <SolidColorBrush x:Key="GroupCardBg" Color="#FF333333" />
+            <SolidColorBrush x:Key="GroupCardBorder" Color="#14FFFFFF" />
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Integrated Windows Settings-style title bar: draggable, with dark window buttons. -->
+        <Grid x:Name="TitleBar" Grid.Row="0" Background="#FF202020" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="6" Margin="20,6,20,24">
+                <Grid Margin="4,0,0,8" ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="Assets/TBAG-settings.png" Width="52" Height="52" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock x:Name="SettingsTitleText" Text="Settings" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                        <TextBlock x:Name="SettingsSubtitleText" Text="Panel appearance, startup, labels, mouse hover, and your groups." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="ThemeCard" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="4" Padding="0">
+                    <StackPanel>
+                        <Grid x:Name="ThemeHeader" Background="Transparent" Padding="16" Tapped="OnThemeHeaderTapped">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE70F;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Name="AppearanceTitleText" Text="Appearance" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                                <TextBlock x:Name="AppearanceSubtitleText" Text="Background colour, corners, and labels" FontSize="12" Foreground="{StaticResource TextSecondary}" />
+                            </StackPanel>
+                            <FontIcon x:Name="ThemeChevron" Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid x:Name="ThemeContent" Margin="16,0,16,16" ColumnSpacing="24" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Column="0" Grid.Row="0" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE790;" FontSize="15" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="BackgroundColourLabel" Text="Background colour" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock x:Name="BackgroundColourDesc" Text="Choose the background colour of the group panels." Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                <RadioButtons x:Name="ThemeOptions" SelectionChanged="OnThemeSelectionChanged">
+                                    <x:String>Follow the taskbar shell</x:String>
+                                    <x:String>Follow System Tray panel (^)</x:String>
+                                    <x:String>Follow Windows theme (light or dark)</x:String>
+                                    <x:String>Light</x:String>
+                                    <x:String>Dark</x:String>
+                                    <x:String>Transparent</x:String>
+                                    <x:String>Custom</x:String>
+                                </RadioButtons>
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                                    <FontIcon Glyph="&#xE123;" FontSize="15" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="PanelCornersLabel" Text="Panel Corners" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <RadioButtons x:Name="CornersOptions" SelectionChanged="OnCornersSelectionChanged">
+                                    <x:String>Rounded</x:String>
+                                    <x:String>Straight</x:String>
+                                    <x:String>No border</x:String>
+                                </RadioButtons>
+                            </StackPanel>
+                            <StackPanel x:Name="CustomColorPanel" Grid.Column="1" Grid.Row="0" Spacing="8" Width="340"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed">
+                                <TextBlock x:Name="CustomColorLabel" Text="Custom panel colour" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                                <ColorPicker x:Name="CustomColorPicker"
+                                             IsAlphaEnabled="True"
+                                             IsAlphaSliderVisible="True"
+                                             IsAlphaTextInputVisible="False"
+                                             IsColorChannelTextInputVisible="False"
+                                             IsHexInputVisible="True"
+                                             ColorChanged="OnCustomColorChanged"
+                                             HorizontalAlignment="Left" />
+                                <Grid ColumnSpacing="10" Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Spacing="4">
+                                        <TextBlock x:Name="RedLabel" Text="Red" Foreground="{StaticResource TextSecondary}" FontSize="12" />
+                                        <TextBox x:Name="CustomRedBox" MaxLength="3" InputScope="Number" TextChanged="OnRgbTextChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock x:Name="GreenLabel" Text="Green" Foreground="{StaticResource TextSecondary}" FontSize="12" />
+                                        <TextBox x:Name="CustomGreenBox" MaxLength="3" InputScope="Number" TextChanged="OnRgbTextChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Spacing="4">
+                                        <TextBlock x:Name="BlueLabel" Text="Blue" Foreground="{StaticResource TextSecondary}" FontSize="12" />
+                                        <TextBox x:Name="CustomBlueBox" MaxLength="3" InputScope="Number" TextChanged="OnRgbTextChanged" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,12,0,0" ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE8EC;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="LabelsTitleText" Text="Labels" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                                    <TextBlock x:Name="LabelsDescText" Text="Show app names under icons inside group panels. When off, hover an app in a group to see its name."
+                                               FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                    <TextBlock x:Name="LabelsStateText" Text="Off" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="LabelsToggle" OnContent="" OffContent="" MinWidth="0" Toggled="OnLabelsToggled" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="OrganizeCard" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="4" Padding="0">
+                    <StackPanel>
+                        <Grid x:Name="OrganizeHeader" Background="Transparent" Padding="16" Tapped="OnOrganizeHeaderTapped">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE8B7;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Name="OrganizeTitleText" Text="Organize groups" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                                <TextBlock x:Name="OrganizeSubtitleText" Text="Rename groups and change their apps" FontSize="12" Foreground="{StaticResource TextSecondary}" />
+                            </StackPanel>
+                            <FontIcon x:Name="OrganizeChevron" Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                        </Grid>
+                        <StackPanel x:Name="OrganizeContent" Spacing="10" Margin="16,0,16,16" Visibility="Collapsed">
+                            <TextBlock x:Name="OrganizeDescText" Text="Each group is shown as a copy of its panel. Click the name or pencil to rename it. Right-click an app to remove it from the group, or ungroup all items in the group. When you change the Appearance settings, the previews here update at once so you can see the result directly."
+                                       Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                            <StackPanel x:Name="GroupsHost" Spacing="12" SizeChanged="OnGroupsHostSizeChanged" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="HoverCard" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="4" Padding="16">
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE962;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="HoverTitleText" Text="Open groups on hover" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                            <TextBlock x:Name="HoverDescText" Text="When off, hovering a group shows only its name. Click the group to open it."
+                                       FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock x:Name="HoverStateText" Text="Off" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                            <ToggleSwitch x:Name="HoverOpensToggle" OnContent="" OffContent="" MinWidth="0" Toggled="OnHoverToggled" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="StartupCard" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="4" Padding="16">
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE7E8;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="StartupTitleText" Text="Start with Windows" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                            <TextBlock x:Name="StartupDescText" Text="Start TBAG automatically when you sign in to Windows."
+                                       FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock x:Name="StartupStateText" Text="Off" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+                            <ToggleSwitch x:Name="StartupToggle" OnContent="" OffContent="" MinWidth="0" Toggled="OnStartupToggled" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="UpdatesCard" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="4" Padding="0">
+                    <StackPanel>
+                        <Grid x:Name="UpdatesHeader" Background="Transparent" Padding="16" Tapped="OnUpdatesHeaderTapped">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE895;" FontSize="16" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Name="UpdatesTitleText" Text="Check for updates" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
+                                <TextBlock x:Name="UpdatesSubtitle" Text="Checking for a newer TBAG version" FontSize="12" Foreground="{StaticResource TextSecondary}" />
+                            </StackPanel>
+                            <FontIcon x:Name="UpdatesChevron" Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" />
+                        </Grid>
+                        <StackPanel x:Name="UpdatesContent" Spacing="10" Margin="16,0,16,16" Visibility="Collapsed">
+                            <TextBlock x:Name="UpdateVersionText" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="DevelopedByText" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap">
+                                <Run Text="Developed by " /><Hyperlink NavigateUri="https://github.com/Javi8px">Javi8px</Hyperlink>
+                            </TextBlock>
+                            <Button x:Name="CheckUpdatesButton" Content="Check for updates" Click="OnCheckUpdatesClicked" />
+                            <Button x:Name="DonateButton" Content="Donate on Ko-fi" Click="OnDonateClicked" />
+                            <TextBlock x:Name="UpdateStatusText" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Visibility="Collapsed" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

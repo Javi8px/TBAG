@@ -1,0 +1,12 @@
+<Window
+    x:Class="TBAG.DockWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:winuiex="using:WinUIEx">
+    <Grid x:Name="Root" Background="#FF000000" HorizontalAlignment="Left" VerticalAlignment="Center" RequestedTheme="Dark">
+        <StackPanel x:Name="ItemsHost" Orientation="Horizontal" Height="48"
+                    HorizontalAlignment="Left" VerticalAlignment="Center" />
+        <Border x:Name="InsertLine" Width="3" Height="34" CornerRadius="1.5" Background="#FFFFFFFF"
+                HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False" />
+    </Grid>
+</Window>

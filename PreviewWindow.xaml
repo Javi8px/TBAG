@@ -1,0 +1,16 @@
+<Window
+    x:Class="TBAG.PreviewWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:winuiex="using:WinUIEx">
+    <Window.SystemBackdrop>
+        <winuiex:TransparentTintBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="Root" Background="{x:Null}" RequestedTheme="Dark">
+        <Border x:Name="Card"
+                Background="#F0282828" BorderBrush="#33FFFFFF" BorderThickness="1"
+                CornerRadius="8">
+            <StackPanel x:Name="Stack" Padding="8" Spacing="6" />
+        </Border>
+    </Grid>
+</Window>

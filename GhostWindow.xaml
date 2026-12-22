@@ -1,0 +1,17 @@
+<Window
+    x:Class="TBAG.GhostWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:winuiex="using:WinUIEx">
+    <Window.SystemBackdrop>
+        <winuiex:TransparentTintBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="Root" Background="{x:Null}" Width="72" Height="72" RequestedTheme="Dark">
+        <Border x:Name="Bubble"
+                Width="54" Height="54" CornerRadius="12"
+                Background="#F02A2A2A" BorderBrush="#33FFFFFF" BorderThickness="1"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.95">
+            <Grid x:Name="IconHost" Width="36" Height="36" />
+        </Border>
+    </Grid>
+</Window>
