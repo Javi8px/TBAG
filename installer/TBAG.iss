@@ -4,7 +4,7 @@
 #define MyAppName "TBAG"
 #define MyAppFullName "TBAG - TaskBar App Groups"
 #ifndef MyAppVersion
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.1"
 #endif
 #define MyAppPublisher "TBAG"
 #define MyAppExeName "TBAG.exe"
