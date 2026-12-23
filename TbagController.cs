@@ -793,7 +793,15 @@ public sealed class TbagController
         if (_tickCount % 20 == 0) UpdateSystemTrayColor();
 
         // Follow a Windows light/dark theme switch even while the Settings window is open.
-        if (_tickCount % 30 == 0) CheckSystemTheme();
+        if (_tickCount % 4 == 0) CheckSystemTheme();
+
+        // The real taskbar repaints a moment after the theme flips; sample its colour again
+        // for about a second so the strip catches up at once.
+        if (_themeProbeUntil != default)
+        {
+            if (DateTime.UtcNow >= _themeProbeUntil) _themeProbeUntil = default;
+            else if (_tickCount % 6 == 0) ResampleTaskbarColor();
+        }
 
         if (!_scanning && !IsUiBusy && !Native.IsShellSurfaceActive())
         {
@@ -816,8 +824,21 @@ public sealed class TbagController
             _taskbarColor = dockColor;
             _dock.SetBackground(dockColor);
         }
+        _themeProbeUntil = DateTime.UtcNow.AddMilliseconds(1200);
         RefreshAppearance();
         SystemThemeChanged?.Invoke();
+    }
+
+    private DateTime _themeProbeUntil;
+
+    private void ResampleTaskbarColor()
+    {
+        if (_scan is null) return;
+        Color dockColor = SampleDockColor(_scan);
+        if (dockColor == _taskbarColor) return;
+        _taskbarColor = dockColor;
+        _dock.SetBackground(dockColor);
+        RefreshAppearance();
     }
 
     private bool _samplingTrayColor;
@@ -929,7 +950,7 @@ public sealed class TbagController
         int count = _dockTiles.Count;
         int sourceIndex = _dockTiles.IndexOf(source);
         if (count == 0 || sourceIndex < 0) return;
-        int boundary = insertIndex < sourceIndex ? insertIndex : insertIndex + 1;
+        int boundary = insertIndex <= sourceIndex ? insertIndex : insertIndex + 1;
         boundary = Math.Clamp(boundary, 0, count);
         double xPx;
         if (boundary == 0)
@@ -993,18 +1014,27 @@ public sealed class TbagController
         if (sourcePanel is null)
         {
             candidates = _dockTiles;
-            // Moving a group along the strip shows an insertion line between tiles.
-            if (source.Node.Kind == NodeKind.Group && Contains(_dock.WindowRectPx, cursor))
+            // Moving an item along the strip: the gap between tiles shows an insertion line.
+            // Only the centre of another app tile makes a new group when an app is dragged.
+            if (Contains(_dock.WindowRectPx, cursor))
             {
                 int insertIndex = 0;
+                TileVisual? centerTile = null;
                 foreach (var tile in _dockTiles)
                 {
                     if (ReferenceEquals(tile, source)) continue;
                     if (!ReferenceEquals(tile.Node.Parent, container)) continue;
                     if (!IsTileValid(tile, null)) continue;
                     var rect = GetTileScreenRect(tile, null);
-                    if (cursor.X > rect.Left + rect.Width / 2.0) insertIndex++;
+                    double center = rect.Left + rect.Width / 2.0;
+                    if (cursor.X > center) insertIndex++;
+                    if (source.Node.Kind == NodeKind.App && centerTile is null
+                        && cursor.X >= rect.Left + rect.Width * 0.25 && cursor.X <= rect.Right - rect.Width * 0.25)
+                    {
+                        centerTile = tile;
+                    }
                 }
+                if (centerTile is not null) return new DropTarget(centerTile, null);
                 return new DropTarget(null, null, insertIndex);
             }
         }
@@ -1043,7 +1073,7 @@ public sealed class TbagController
 
         if (drop.InsertIndex >= 0)
         {
-            ExecuteGroupDockMove(source, sourcePanel, drop.InsertIndex);
+            ExecuteDockMove(source, sourcePanel, drop.InsertIndex);
             return;
         }
 
@@ -1128,21 +1158,22 @@ public sealed class TbagController
         _panelHoldUntil = DateTime.UtcNow.AddMilliseconds(1600);
     }
 
-    private void ExecuteGroupDockMove(TileVisual source, PanelState? sourcePanel, int insertIndex)
+    private void ExecuteDockMove(TileVisual source, PanelState? sourcePanel, int insertIndex)
     {
         var src = source.Node;
-        if (src.Kind != NodeKind.Group || sourcePanel is not null) return;
+        if (sourcePanel is not null) return;
         var parent = src.Parent;
         if (parent is null) return;
         int srcIndex = parent.Children.IndexOf(src);
         if (srcIndex < 0) return;
+        if (insertIndex == srcIndex) return;
         parent.Children.RemoveAt(srcIndex);
         int at = Math.Clamp(insertIndex, 0, parent.Children.Count);
         parent.Children.Insert(at, src);
         _state.Root.FixParentLinks();
         _store.Save(_state);
         RefreshDock();
-        Log.Info($"Moved group {src.Name} to position {at + 1}.");
+        Log.Info($"Moved {src.Name} to position {at + 1}.");
     }
 
     private void ExecuteDropOnPanel(TileVisual source, PanelState panel)
@@ -1292,6 +1323,10 @@ public sealed class TbagController
         {
             return;
         }
+
+        // Open panels are always on top and would cover this menu, so close them when
+        // the menu comes from the strip or a dock tile.
+        if (panel is null) ClosePanels();
 
         var flyout = new MenuFlyout();
 

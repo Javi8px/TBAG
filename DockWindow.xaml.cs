@@ -61,6 +61,7 @@ public sealed partial class DockWindow : Window
         Root.Background = new SolidColorBrush(backgroundColor);
 
         WindowRectPx = dockRectPx;
+        UpdateTopBorder();
         AppWindow.MoveAndResize(new RectInt32(dockRectPx.Left, dockRectPx.Top, dockRectPx.Width, dockRectPx.Height));
         if (!_shown)
         {
@@ -79,6 +80,25 @@ public sealed partial class DockWindow : Window
     public void SetBackground(Color color)
     {
         Root.Background = new SolidColorBrush(color);
+        UpdateTopBorder();
+    }
+
+    /// <summary>Copies the thin taskbar edge line color above the strip, and follows theme changes.</summary>
+    private void UpdateTopBorder()
+    {
+        if (WindowRectPx.Width <= 0) return;
+        bool light = ThemeManager.IsSystemLightTheme();
+        Color? edge = Native.GetScreenPixel(WindowRectPx.Left - 2, WindowRectPx.Top);
+        if (edge is Color c)
+        {
+            double lum = (0.299 * c.R + 0.587 * c.G + 0.114 * c.B) / 255.0;
+            // Reject a sample from the other theme, for example in the middle of a theme switch.
+            if ((light && lum < 0.45) || (!light && lum > 0.6)) edge = null;
+        }
+        Color border = edge ?? (light
+            ? Color.FromArgb(255, 0xD9, 0xD9, 0xD9)
+            : Color.FromArgb(255, 0x40, 0x40, 0x40));
+        TopBorder.Background = new SolidColorBrush(border);
     }
 
     public void HideDock()
@@ -115,6 +135,7 @@ public sealed partial class DockWindow : Window
     {
         if (!_shown) return false;
         Native.EnsureDockOwnedByTaskbar(Hwnd);
+        UpdateTopBorder();
         return Native.EnsureTopmost(Hwnd);
     }
 

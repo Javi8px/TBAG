@@ -233,6 +233,23 @@ public static class Native
 
     public static bool IsKeyDown(int virtualKey) => (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
 
+    /// <summary>Reads a screen pixel color. Returns null when the pixel cannot be read.</summary>
+    public static Windows.UI.Color? GetScreenPixel(int x, int y)
+    {
+        IntPtr dc = GetDC(IntPtr.Zero);
+        if (dc == IntPtr.Zero) return null;
+        try
+        {
+            uint c = GetPixel(dc, x, y);
+            if (c == 0xFFFFFFFF) return null;
+            return Windows.UI.Color.FromArgb(255, (byte)(c & 0xFF), (byte)((c >> 8) & 0xFF), (byte)((c >> 16) & 0xFF));
+        }
+        finally
+        {
+            ReleaseDC(IntPtr.Zero, dc);
+        }
+    }
+
     public static POINT CursorPosition()
     {
         GetCursorPos(out var p);

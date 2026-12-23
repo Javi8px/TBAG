@@ -50,11 +50,13 @@ public static class ThemeManager
 {
     public static readonly Color DefaultTaskbarColor = Color.FromArgb(255, 28, 28, 28);
 
+    private static Windows.UI.ViewManagement.UISettings? _uiSettings;
+
     public static bool IsSystemLightTheme()
     {
         try
         {
-            var ui = new Windows.UI.ViewManagement.UISettings();
+            var ui = _uiSettings ??= new Windows.UI.ViewManagement.UISettings();
             Color background = ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Background);
             return background.R + background.G + background.B > 382;
         }
