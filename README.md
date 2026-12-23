@@ -2,6 +2,7 @@
 ![TBAG app groups on the taskbar](media/appgroupgif_blurred.gif)
 ![TBAG group panels](media/appgroup2gif_blurred.gif)
 ![TBAG settings](media/settingsgif.gif)
+![TBAG settings in English](media/settingsenglishgif.gif)
 
 # TBAG - TaskBar App Groups
 
