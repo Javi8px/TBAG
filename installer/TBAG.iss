@@ -61,6 +61,9 @@ english.Already2=Choose Uninstall to remove TBAG. Choose Reinstall to update or 
 english.BtnUninstall=Uninstall
 english.BtnReinstall=Reinstall
 english.BtnCancel=Cancel
+english.AppLanguage=App language
+english.AppLanguageDesc=Choose the language that TBAG uses. The Windows language is selected for you.
+english.AppLangRecommended=recommended
 english.ErrUninstallStart=Could not start the TBAG uninstaller.
 english.ErrUninstallExit=The TBAG uninstaller did not finish (exit code %1).
 english.DownloadRuntime=Downloading the .NET Desktop Runtime 10...
@@ -88,6 +91,9 @@ dutch.Already2=Kies Verwijderen om TBAG te verwijderen. Kies Opnieuw installeren
 dutch.BtnUninstall=Verwijderen
 dutch.BtnReinstall=Opnieuw installeren
 dutch.BtnCancel=Annuleren
+dutch.AppLanguage=App-taal
+dutch.AppLanguageDesc=Kies de taal die TBAG gebruikt. De taal van Windows is al gekozen.
+dutch.AppLangRecommended=aanbevolen
 dutch.ErrUninstallStart=Kan het verwijderprogramma van TBAG niet starten.
 dutch.ErrUninstallExit=Het verwijderprogramma van TBAG is niet voltooid (foutcode %1).
 dutch.DownloadRuntime=.NET Desktop Runtime 10 wordt gedownload...
@@ -115,6 +121,9 @@ german.Already2=Wähle Deinstallieren, um TBAG zu entfernen. Wähle Neu installi
 german.BtnUninstall=Deinstallieren
 german.BtnReinstall=Neu installieren
 german.BtnCancel=Abbrechen
+german.AppLanguage=App-Sprache
+german.AppLanguageDesc=Wähle die Sprache, die TBAG verwendet. Die Windows-Sprache ist bereits ausgewählt.
+german.AppLangRecommended=empfohlen
 german.ErrUninstallStart=Das TBAG-Deinstallationsprogramm konnte nicht gestartet werden.
 german.ErrUninstallExit=Das TBAG-Deinstallationsprogramm wurde nicht beendet (Exitcode %1).
 german.DownloadRuntime=.NET Desktop Runtime 10 wird heruntergeladen...
@@ -142,6 +151,9 @@ french.Already2=Choisissez Désinstaller pour supprimer TBAG. Choisissez Réinst
 french.BtnUninstall=Désinstaller
 french.BtnReinstall=Réinstaller
 french.BtnCancel=Annuler
+french.AppLanguage=Langue de l'application
+french.AppLanguageDesc=Choisissez la langue utilisée par TBAG. La langue de Windows est déjà sélectionnée.
+french.AppLangRecommended=recommandé
 french.ErrUninstallStart=Impossible de démarrer le programme de désinstallation de TBAG.
 french.ErrUninstallExit=Le programme de désinstallation de TBAG ne s'est pas terminé (code %1).
 french.DownloadRuntime=Téléchargement de .NET Desktop Runtime 10...
@@ -169,6 +181,9 @@ spanish.Already2=Elige Desinstalar para quitar TBAG. Elige Reinstalar para actua
 spanish.BtnUninstall=Desinstalar
 spanish.BtnReinstall=Reinstalar
 spanish.BtnCancel=Cancelar
+spanish.AppLanguage=Idioma de la aplicación
+spanish.AppLanguageDesc=Elige el idioma que usa TBAG. El idioma de Windows ya está seleccionado.
+spanish.AppLangRecommended=recomendado
 spanish.ErrUninstallStart=No se pudo iniciar el desinstalador de TBAG.
 spanish.ErrUninstallExit=El desinstalador de TBAG no terminó (código de salida %1).
 spanish.DownloadRuntime=Descargando .NET Desktop Runtime 10...
@@ -196,6 +211,9 @@ italian.Already2=Scegli Disinstalla per rimuovere TBAG. Scegli Reinstalla per ag
 italian.BtnUninstall=Disinstalla
 italian.BtnReinstall=Reinstalla
 italian.BtnCancel=Annulla
+italian.AppLanguage=Lingua dell'app
+italian.AppLanguageDesc=Scegli la lingua usata da TBAG. La lingua di Windows è già selezionata.
+italian.AppLangRecommended=consigliato
 italian.ErrUninstallStart=Impossibile avviare il disinstallatore di TBAG.
 italian.ErrUninstallExit=Il disinstallatore di TBAG non è terminato (codice %1).
 italian.DownloadRuntime=Download di .NET Desktop Runtime 10...
@@ -223,6 +241,9 @@ brazilianportuguese.Already2=Escolha Desinstalar para remover o TBAG. Escolha Re
 brazilianportuguese.BtnUninstall=Desinstalar
 brazilianportuguese.BtnReinstall=Reinstalar
 brazilianportuguese.BtnCancel=Cancelar
+brazilianportuguese.AppLanguage=Idioma do app
+brazilianportuguese.AppLanguageDesc=Escolha o idioma que o TBAG usa. O idioma do Windows já está selecionado.
+brazilianportuguese.AppLangRecommended=recomendado
 brazilianportuguese.ErrUninstallStart=Não foi possível iniciar o desinstalador do TBAG.
 brazilianportuguese.ErrUninstallExit=O desinstalador do TBAG não terminou (código %1).
 brazilianportuguese.DownloadRuntime=Baixando o .NET Desktop Runtime 10...
@@ -250,6 +271,9 @@ polish.Already2=Wybierz Odinstaluj, aby usunąć TBAG. Wybierz Zainstaluj ponown
 polish.BtnUninstall=Odinstaluj
 polish.BtnReinstall=Zainstaluj ponownie
 polish.BtnCancel=Anuluj
+polish.AppLanguage=Język aplikacji
+polish.AppLanguageDesc=Wybierz język używany przez TBAG. Język Windows jest już wybrany.
+polish.AppLangRecommended=zalecany
 polish.ErrUninstallStart=Nie można uruchomić deinstalatora TBAG.
 polish.ErrUninstallExit=Deinstalator TBAG nie zakończył pracy (kod %1).
 polish.DownloadRuntime=Pobieranie .NET Desktop Runtime 10...
@@ -277,6 +301,9 @@ russian.Already2=Выберите «Удалить», чтобы удалить 
 russian.BtnUninstall=Удалить
 russian.BtnReinstall=Переустановить
 russian.BtnCancel=Отмена
+russian.AppLanguage=Язык приложения
+russian.AppLanguageDesc=Выберите язык, который использует TBAG. Язык Windows уже выбран.
+russian.AppLangRecommended=рекомендуется
 russian.ErrUninstallStart=Не удалось запустить деинсталлятор TBAG.
 russian.ErrUninstallExit=Деинсталлятор TBAG не завершился (код %1).
 russian.DownloadRuntime=Загрузка .NET Desktop Runtime 10...
@@ -304,6 +331,9 @@ japanese.Already2=TBAG を削除するには [アンインストール] を選�
 japanese.BtnUninstall=アンインストール
 japanese.BtnReinstall=再インストール
 japanese.BtnCancel=キャンセル
+japanese.AppLanguage=アプリの言語
+japanese.AppLanguageDesc=TBAG が使う言語を選びます。Windows の言語がすでに選ばれています。
+japanese.AppLangRecommended=推奨
 japanese.ErrUninstallStart=TBAG のアンインストーラーを開始できませんでした。
 japanese.ErrUninstallExit=TBAG のアンインストーラーが完了しませんでした (終了コード %1)。
 japanese.DownloadRuntime=.NET Desktop Runtime 10 をダウンロードしています...
@@ -331,6 +361,9 @@ korean.Already2=TBAG을(를) 제거하려면 제거를 선택합니다. 업데�
 korean.BtnUninstall=제거
 korean.BtnReinstall=다시 설치
 korean.BtnCancel=취소
+korean.AppLanguage=앱 언어
+korean.AppLanguageDesc=TBAG에서 사용할 언어를 선택합니다. Windows 언어가 이미 선택되어 있습니다.
+korean.AppLangRecommended=권장
 korean.ErrUninstallStart=TBAG 제거 프로그램을 시작할 수 없습니다.
 korean.ErrUninstallExit=TBAG 제거 프로그램이 완료되지 않았습니다 (종료 코드 %1).
 korean.DownloadRuntime=.NET Desktop Runtime 10 다운로드 중...
@@ -358,6 +391,9 @@ turkish.Already2=TBAG'i kaldırmak için Kaldır'ı seçin. Güncellemek veya ye
 turkish.BtnUninstall=Kaldır
 turkish.BtnReinstall=Yeniden yükle
 turkish.BtnCancel=İptal
+turkish.AppLanguage=Uygulama dili
+turkish.AppLanguageDesc=TBAG'ın kullanacağı dili seçin. Windows dili zaten seçili.
+turkish.AppLangRecommended=önerilen
 turkish.ErrUninstallStart=TBAG kaldırıcısı başlatılamadı.
 turkish.ErrUninstallExit=TBAG kaldırıcısı tamamlanmadı (çıkış kodu %1).
 turkish.DownloadRuntime=.NET Desktop Runtime 10 indiriliyor...
@@ -385,6 +421,9 @@ swedish.Already2=Välj Avinstallera för att ta bort TBAG. Välj Installera om f
 swedish.BtnUninstall=Avinstallera
 swedish.BtnReinstall=Installera om
 swedish.BtnCancel=Avbryt
+swedish.AppLanguage=Appens språk
+swedish.AppLanguageDesc=Välj språket som TBAG använder. Windows språk är redan valt.
+swedish.AppLangRecommended=rekommenderad
 swedish.ErrUninstallStart=Kunde inte starta TBAG:s avinstallationsprogram.
 swedish.ErrUninstallExit=TBAG:s avinstallationsprogram avslutades inte (felkod %1).
 swedish.DownloadRuntime=Laddar ner .NET Desktop Runtime 10...
@@ -626,5 +665,117 @@ begin
       Result := CM('ErrRuntimeIncomplete1') + #13#10#13#10 + CM('ErrRuntimeIncomplete2');
       Exit;
     end;
+  end;
+end;
+
+
+var
+  AppLangPage: TWizardPage;
+  AppLangLabel: TNewStaticText;
+  AppLangCombo: TNewComboBox;
+  AppLangCodes: TStringList;
+  AppLangNames: TStringList;
+
+function GetUserDefaultUILanguage: Word;
+  external 'GetUserDefaultUILanguage@kernel32.dll stdcall';
+
+function WindowsAppLanguage: String;
+var
+  Primary: Word;
+begin
+  Primary := GetUserDefaultUILanguage and $3FF;
+  case Primary of
+    $09: Result := 'en';
+    $13: Result := 'nl';
+    $07: Result := 'de';
+    $0C: Result := 'fr';
+    $0A: Result := 'es';
+    $10: Result := 'it';
+    $16: Result := 'pt';
+    $15: Result := 'pl';
+    $19: Result := 'ru';
+    $11: Result := 'ja';
+    $12: Result := 'ko';
+    $1F: Result := 'tr';
+    $1D: Result := 'sv';
+  else
+    Result := 'en';
+  end;
+end;
+
+function AppLangNativeName(Code: String): String;
+begin
+  if Code = 'en' then Result := 'English'
+  else if Code = 'nl' then Result := 'Nederlands'
+  else if Code = 'de' then Result := 'Deutsch'
+  else if Code = 'fr' then Result := 'Français'
+  else if Code = 'es' then Result := 'Español'
+  else if Code = 'it' then Result := 'Italiano'
+  else if Code = 'pt' then Result := 'Português (Brasil)'
+  else if Code = 'pl' then Result := 'Polski'
+  else if Code = 'ru' then Result := 'Русский'
+  else if Code = 'ja' then Result := '日本語'
+  else if Code = 'ko' then Result := '한국어'
+  else if Code = 'tr' then Result := 'Türkçe'
+  else if Code = 'sv' then Result := 'Svenska'
+  else Result := Code;
+end;
+
+procedure InitializeWizard;
+var
+  WinCode: String;
+  All: TStringList;
+  I: Integer;
+begin
+  WinCode := WindowsAppLanguage;
+  AppLangCodes := TStringList.Create;
+  AppLangNames := TStringList.Create;
+
+  AppLangPage := CreateCustomPage(wpSelectDir, CM('AppLanguage'), CM('AppLanguageDesc'));
+
+  AppLangLabel := TNewStaticText.Create(AppLangPage);
+  AppLangLabel.Parent := AppLangPage.Surface;
+  AppLangLabel.Left := 0;
+  AppLangLabel.Top := ScaleY(8);
+  AppLangLabel.Caption := CM('AppLanguage') + ':';
+
+  AppLangCombo := TNewComboBox.Create(AppLangPage);
+  AppLangCombo.Parent := AppLangPage.Surface;
+  AppLangCombo.Style := csDropDownList;
+  AppLangCombo.Left := 0;
+  AppLangCombo.Top := AppLangLabel.Top + AppLangLabel.Height + ScaleY(6);
+  AppLangCombo.Width := ScaleX(260);
+
+  All := TStringList.Create;
+  try
+    All.Add('en'); All.Add('nl'); All.Add('de'); All.Add('fr'); All.Add('es'); All.Add('it');
+    All.Add('pt'); All.Add('pl'); All.Add('ru'); All.Add('ja'); All.Add('ko'); All.Add('tr'); All.Add('sv');
+
+    // The Windows language comes first and is selected as recommended.
+    AppLangCodes.Add(WinCode);
+    AppLangNames.Add(AppLangNativeName(WinCode) + ' (' + CM('AppLangRecommended') + ')');
+    AppLangCombo.Items.Add(AppLangNames[0]);
+    for I := 0 to All.Count - 1 do
+    begin
+      if All[I] = WinCode then Continue;
+      AppLangCodes.Add(All[I]);
+      AppLangNames.Add(AppLangNativeName(All[I]));
+      AppLangCombo.Items.Add(AppLangNames[AppLangNames.Count - 1]);
+    end;
+  finally
+    All.Free;
+  end;
+  AppLangCombo.ItemIndex := 0;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Code: String;
+begin
+  // Silent updates keep the language that was chosen before.
+  if (CurStep = ssPostInstall) and (not WizardSilent) and (AppLangCombo <> nil) and (AppLangCombo.ItemIndex >= 0) then
+  begin
+    Code := AppLangCodes[AppLangCombo.ItemIndex];
+    RegWriteStringValue(HKCU, 'Software\TBAG', 'Language', Code);
   end;
 end;

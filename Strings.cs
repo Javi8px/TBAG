@@ -1,8 +1,9 @@
 ﻿using System.Globalization;
+using Microsoft.Win32;
 
 namespace TBAG;
 
-/// <summary>UI text in the Windows display language, with English as the fallback.</summary>
+/// <summary>UI text in the language chosen in the installer, else the Windows display language, with English as the fallback.</summary>
 public static class Strings
 {
     private static readonly Dictionary<string, Dictionary<string, string>> Table = new()
@@ -1055,6 +1056,13 @@ public static class Strings
     {
         try
         {
+            // The installer can save a chosen app language here.
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\TBAG");
+            if (key?.GetValue("Language") is string saved)
+            {
+                saved = saved.Trim().ToLowerInvariant();
+                if (Table.ContainsKey(saved)) return saved;
+            }
             string code = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant();
             if (Table.ContainsKey(code)) return code;
             code = CultureInfo.CurrentCulture.TwoLetterISOLanguageName.ToLowerInvariant();
