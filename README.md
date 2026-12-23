@@ -16,7 +16,7 @@ organizer.
 
 ## Install
 
-Run `dist\installer\TBAG-Setup.exe` and follow the installer. It installs TBAG in
+[Download TBAG for Windows](https://github.com/Javi8px/TBAG/releases/latest/download/TBAG-Setup.exe) (about 37 MB), or run `dist\installer\TBAG-Setup.exe` and follow the installer. It installs TBAG in
 `%ProgramFiles%\TBAG` (this needs administrator rights), adds Start Menu shortcuts, and offers
 these options:
 

@@ -11,7 +11,7 @@ internal sealed record UpdateInfo(bool Available, string LatestVersion, string D
 /// <summary>Checks for a newer TBAG version on GitHub Releases and installs it.</summary>
 internal static class UpdateService
 {
-    private const string LatestReleaseApiUrl = "https://api.github.com/repos/Javi8px/TBAG-updates/releases/latest";
+    private const string LatestReleaseApiUrl = "https://api.github.com/repos/Javi8px/TBAG/releases/latest";
     private const string InstallerAssetName = "TBAG-Setup.exe";
 
     public static string CurrentVersion
