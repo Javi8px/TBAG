@@ -526,7 +526,7 @@ public sealed class TbagController
             cardY = best.Y;
         }
 
-        window.ShowAt(cardX - margin, cardY - margin);
+        window.ShowAt(cardX - margin, cardY - margin, slideFromTop: panel.Parent is not null);
     }
 
     private static long OverlapArea(Native.RECT a, Native.RECT b)

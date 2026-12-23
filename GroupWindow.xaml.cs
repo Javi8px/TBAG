@@ -34,9 +34,6 @@ public sealed partial class GroupWindow : Window
     private int _slideX;
     private int _slideFromY;
     private int _slideToY;
-    private int _slideWidth;
-    private int _slideHeight;
-    private int _slideMargin;
     private const double SlideDurationMs = 190;
     private const double SlideOffsetDip = 22;
 
@@ -365,16 +362,19 @@ public sealed partial class GroupWindow : Window
         Title = $"TBAG - {name}";
     }
 
-    public void ShowAt(int windowX, int windowY)
+    public void ShowAt(int windowX, int windowY, bool slideFromTop = false)
     {
         double scale = Scale <= 0 ? 1.0 : Scale;
         int outerWidth = (int)Math.Round((PanelWidthDip + 2 * Ui.PanelShadowMargin) * scale);
         int outerHeight = (int)Math.Round((PanelHeightDip + 2 * Ui.PanelShadowMargin) * scale);
         int margin = (int)Math.Round(Ui.PanelShadowMargin * scale);
 
+        // Keep the rects at the final place while the window slides, so a child panel
+        // placed right after this one never lands on a moving parent rect.
+        UpdateRects(windowX, windowY, outerWidth, outerHeight, margin);
+
         int offset = (int)Math.Round(SlideOffsetDip * scale);
-        int startY = _shown ? windowY : windowY + offset;
-        UpdateRects(windowX, startY, outerWidth, outerHeight, margin);
+        int startY = _shown ? windowY : windowY + (slideFromTop ? -offset : offset);
 
         AppWindow.MoveAndResize(new RectInt32(windowX, startY, outerWidth, outerHeight));
         if (!_shown)
@@ -389,13 +389,11 @@ public sealed partial class GroupWindow : Window
         Native.SetWindowPos(Hwnd, Native.HWND_TOPMOST, 0, 0, 0, 0,
             Native.SWP_NOMOVE | Native.SWP_NOSIZE | Native.SWP_NOACTIVATE | Native.SWP_SHOWWINDOW);
 
-        // Slide up from below to the final position.
+        // Slide to the final position. Root panels come from below, child panels from above
+        // so they never slide over the panel below them.
         _slideX = windowX;
         _slideFromY = startY;
         _slideToY = windowY;
-        _slideWidth = outerWidth;
-        _slideHeight = outerHeight;
-        _slideMargin = margin;
         if (startY == windowY)
         {
             _slideTimer?.Stop();
@@ -417,7 +415,6 @@ public sealed partial class GroupWindow : Window
         double t = Math.Clamp(_slideWatch.Elapsed.TotalMilliseconds / SlideDurationMs, 0, 1);
         double ease = 1 - Math.Pow(1 - t, 3);
         int y = _slideFromY + (int)Math.Round((_slideToY - _slideFromY) * ease);
-        UpdateRects(_slideX, y, _slideWidth, _slideHeight, _slideMargin);
         Native.SetWindowPos(Hwnd, Native.HWND_TOPMOST, _slideX, y, 0, 0,
             Native.SWP_NOSIZE | Native.SWP_NOACTIVATE);
         if (t >= 1)
