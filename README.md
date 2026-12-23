@@ -1,3 +1,8 @@
+![TBAG installer](media/installergif.gif)
+![TBAG app groups on the taskbar](media/appgroupgif_blurred.gif)
+![TBAG group panels](media/appgroup2gif_blurred.gif)
+![TBAG settings](media/settingsgif.gif)
+
 # TBAG - TaskBar App Groups
 
 TBAG adds app groups to the Windows taskbar. It shows every app button that is currently on the
