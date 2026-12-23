@@ -223,6 +223,7 @@
                                 <Run Text="Developed by " /><Hyperlink NavigateUri="https://github.com/Javi8px">Javi8px</Hyperlink>
                             </TextBlock>
                             <Button x:Name="CheckUpdatesButton" Content="Check for updates" Click="OnCheckUpdatesClicked" />
+                            <Button x:Name="InstallUpdateButton" Content="Update to version 1.1.0" Click="OnInstallUpdateClicked" Visibility="Collapsed" />
                             <Button x:Name="DonateButton" Content="Donate on Ko-fi" Click="OnDonateClicked" />
                             <TextBlock x:Name="UpdateStatusText" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Visibility="Collapsed" />
                         </StackPanel>

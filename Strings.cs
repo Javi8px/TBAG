@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace TBAG;
 
@@ -81,6 +81,11 @@ public static class Strings
             ["update_available_url"] = "Version {0} is available. You have {1}. Download: {2}",
             ["update_up_to_date"] = "TBAG is up to date (version {0}).",
             ["update_failed"] = "Could not check for updates. Check your internet connection.",
+            ["update_install_version"] = "Update to version {0}",
+            ["update_install_version_generic"] = "Update TBAG",
+            ["update_downloading_pct"] = "Downloading the update... ({0}%)",
+            ["update_installing"] = "Installing the update. TBAG starts again when it is done.",
+            ["update_install_failed"] = "Could not start the update. Allow the administrator prompt and try again.",
         },
         ["nl"] = new()
         {
@@ -156,6 +161,11 @@ public static class Strings
             ["update_available_url"] = "Versie {0} is beschikbaar. Je hebt {1}. Downloaden: {2}",
             ["update_up_to_date"] = "TBAG is up-to-date (versie {0}).",
             ["update_failed"] = "Kan niet controleren op updates. Controleer je internetverbinding.",
+            ["update_install_version"] = "Bijwerken naar versie {0}",
+            ["update_install_version_generic"] = "TBAG bijwerken",
+            ["update_downloading_pct"] = "De update wordt gedownload... ({0}%)",
+            ["update_installing"] = "De update wordt geïnstalleerd. TBAG start opnieuw zodra dit klaar is.",
+            ["update_install_failed"] = "Kan de update niet starten. Sta de beheerdersvraag toe en probeer het opnieuw.",
         },
         ["de"] = new()
         {
@@ -231,6 +241,11 @@ public static class Strings
             ["update_available_url"] = "Version {0} ist verfügbar. Du hast {1}. Download: {2}",
             ["update_up_to_date"] = "TBAG ist aktuell (Version {0}).",
             ["update_failed"] = "Updates konnten nicht geprüft werden. Prüfe deine Internetverbindung.",
+            ["update_install_version"] = "Auf Version {0} aktualisieren",
+            ["update_install_version_generic"] = "TBAG aktualisieren",
+            ["update_downloading_pct"] = "Update wird heruntergeladen... ({0}%)",
+            ["update_installing"] = "Das Update wird installiert. TBAG startet danach neu.",
+            ["update_install_failed"] = "Das Update konnte nicht gestartet werden. Erlaube die Administratorabfrage und versuche es erneut.",
         },
         ["fr"] = new()
         {
@@ -306,6 +321,11 @@ public static class Strings
             ["update_available_url"] = "La version {0} est disponible. Vous avez {1}. Téléchargement : {2}",
             ["update_up_to_date"] = "TBAG est à jour (version {0}).",
             ["update_failed"] = "Impossible de rechercher des mises à jour. Vérifiez votre connexion Internet.",
+            ["update_install_version"] = "Mettre à jour vers la version {0}",
+            ["update_install_version_generic"] = "Mettre à jour TBAG",
+            ["update_downloading_pct"] = "Téléchargement de la mise à jour... ({0}%)",
+            ["update_installing"] = "Installation de la mise à jour. TBAG redémarre une fois terminé.",
+            ["update_install_failed"] = "Impossible de démarrer la mise à jour. Acceptez la demande d'administrateur et réessayez.",
         },
         ["es"] = new()
         {
@@ -381,6 +401,11 @@ public static class Strings
             ["update_available_url"] = "La versión {0} está disponible. Tienes {1}. Descarga: {2}",
             ["update_up_to_date"] = "TBAG está actualizado (versión {0}).",
             ["update_failed"] = "No se pudieron buscar actualizaciones. Comprueba tu conexión a Internet.",
+            ["update_install_version"] = "Actualizar a la versión {0}",
+            ["update_install_version_generic"] = "Actualizar TBAG",
+            ["update_downloading_pct"] = "Descargando la actualización... ({0}%)",
+            ["update_installing"] = "Instalando la actualización. TBAG se reiniciará cuando termine.",
+            ["update_install_failed"] = "No se pudo iniciar la actualización. Acepta la petición de administrador e inténtalo de nuevo.",
         },
         ["it"] = new()
         {
@@ -456,6 +481,11 @@ public static class Strings
             ["update_available_url"] = "La versione {0} è disponibile. Hai la {1}. Download: {2}",
             ["update_up_to_date"] = "TBAG è aggiornato (versione {0}).",
             ["update_failed"] = "Impossibile controllare gli aggiornamenti. Controlla la connessione Internet.",
+            ["update_install_version"] = "Aggiorna alla versione {0}",
+            ["update_install_version_generic"] = "Aggiorna TBAG",
+            ["update_downloading_pct"] = "Download dell'aggiornamento... ({0}%)",
+            ["update_installing"] = "Installazione dell'aggiornamento. TBAG si riavvierà al termine.",
+            ["update_install_failed"] = "Impossibile avviare l'aggiornamento. Consenti la richiesta di amministratore e riprova.",
         },
         ["pt"] = new()
         {
@@ -531,6 +561,11 @@ public static class Strings
             ["update_available_url"] = "A versão {0} está disponível. Você tem {1}. Baixar: {2}",
             ["update_up_to_date"] = "O TBAG está atualizado (versão {0}).",
             ["update_failed"] = "Não foi possível verificar atualizações. Verifique sua conexão com a internet.",
+            ["update_install_version"] = "Atualizar para a versão {0}",
+            ["update_install_version_generic"] = "Atualizar o TBAG",
+            ["update_downloading_pct"] = "Baixando a atualização... ({0}%)",
+            ["update_installing"] = "Instalando a atualização. O TBAG será reiniciado quando terminar.",
+            ["update_install_failed"] = "Não foi possível iniciar a atualização. Permita o pedido de administrador e tente novamente.",
         },
         ["pl"] = new()
         {
@@ -606,6 +641,11 @@ public static class Strings
             ["update_available_url"] = "Dostępna jest wersja {0}. Masz wersję {1}. Pobierz: {2}",
             ["update_up_to_date"] = "TBAG jest aktualny (wersja {0}).",
             ["update_failed"] = "Nie można sprawdzić aktualizacji. Sprawdź połączenie z internetem.",
+            ["update_install_version"] = "Zaktualizuj do wersji {0}",
+            ["update_install_version_generic"] = "Zaktualizuj TBAG",
+            ["update_downloading_pct"] = "Pobieranie aktualizacji... ({0}%)",
+            ["update_installing"] = "Instalowanie aktualizacji. TBAG uruchomi się ponownie po zakończeniu.",
+            ["update_install_failed"] = "Nie można uruchomić aktualizacji. Zezwól na prośbę administratora i spróbuj ponownie.",
         },
         ["ru"] = new()
         {
@@ -681,6 +721,11 @@ public static class Strings
             ["update_available_url"] = "Доступна версия {0}. У вас {1}. Скачать: {2}",
             ["update_up_to_date"] = "TBAG обновлён (версия {0}).",
             ["update_failed"] = "Не удалось проверить обновления. Проверьте подключение к интернету.",
+            ["update_install_version"] = "Обновить до версии {0}",
+            ["update_install_version_generic"] = "Обновить TBAG",
+            ["update_downloading_pct"] = "Загрузка обновления... ({0}%)",
+            ["update_installing"] = "Установка обновления. TBAG перезапустится после завершения.",
+            ["update_install_failed"] = "Не удалось запустить обновление. Разрешите запрос администратора и повторите попытку.",
         },
         ["ja"] = new()
         {
@@ -756,6 +801,11 @@ public static class Strings
             ["update_available_url"] = "バージョン {0} が利用可能です。現在は {1} です。ダウンロード: {2}",
             ["update_up_to_date"] = "TBAG は最新です (バージョン {0})。",
             ["update_failed"] = "更新を確認できませんでした。インターネット接続を確認してください。",
+            ["update_install_version"] = "バージョン {0} に更新",
+            ["update_install_version_generic"] = "TBAG を更新",
+            ["update_downloading_pct"] = "更新をダウンロードしています... ({0}%)",
+            ["update_installing"] = "更新をインストールしています。完了すると TBAG が再起動します。",
+            ["update_install_failed"] = "更新を開始できませんでした。管理者の確認を許可して、もう一度お試しください。",
         },
         ["ko"] = new()
         {
@@ -831,6 +881,11 @@ public static class Strings
             ["update_available_url"] = "버전 {0}을(를) 사용할 수 있습니다. 현재 {1}입니다. 다운로드: {2}",
             ["update_up_to_date"] = "TBAG가 최신입니다 (버전 {0}).",
             ["update_failed"] = "업데이트를 확인할 수 없습니다. 인터넷 연결을 확인하세요.",
+            ["update_install_version"] = "버전 {0}(으)로 업데이트",
+            ["update_install_version_generic"] = "TBAG 업데이트",
+            ["update_downloading_pct"] = "업데이트 다운로드 중... ({0}%)",
+            ["update_installing"] = "업데이트를 설치하는 중입니다. 완료되면 TBAG가 다시 시작됩니다.",
+            ["update_install_failed"] = "업데이트를 시작할 수 없습니다. 관리자 요청을 허용하고 다시 시도하세요.",
         },
         ["tr"] = new()
         {
@@ -906,6 +961,11 @@ public static class Strings
             ["update_available_url"] = "Sürüm {0} mevcut. Sizde {1} var. İndir: {2}",
             ["update_up_to_date"] = "TBAG güncel (sürüm {0}).",
             ["update_failed"] = "Güncellemeler denetlenemedi. İnternet bağlantınızı kontrol edin.",
+            ["update_install_version"] = "Sürüm {0} sürümüne güncelle",
+            ["update_install_version_generic"] = "TBAG'ı güncelle",
+            ["update_downloading_pct"] = "Güncelleme indiriliyor... ({0}%)",
+            ["update_installing"] = "Güncelleme yükleniyor. Bittiğinde TBAG yeniden başlar.",
+            ["update_install_failed"] = "Güncelleme başlatılamadı. Yönetici isteğine izin verin ve yeniden deneyin.",
         },
         ["sv"] = new()
         {
@@ -981,6 +1041,11 @@ public static class Strings
             ["update_available_url"] = "Version {0} är tillgänglig. Du har {1}. Ladda ner: {2}",
             ["update_up_to_date"] = "TBAG är uppdaterad (version {0}).",
             ["update_failed"] = "Kunde inte söka efter uppdateringar. Kontrollera din internetanslutning.",
+            ["update_install_version"] = "Uppdatera till version {0}",
+            ["update_install_version_generic"] = "Uppdatera TBAG",
+            ["update_downloading_pct"] = "Laddar ner uppdateringen... ({0}%)",
+            ["update_installing"] = "Installerar uppdateringen. TBAG startar igen när den är klar.",
+            ["update_install_failed"] = "Kunde inte starta uppdateringen. Tillåt administratörsfrågan och försök igen.",
         },
     };
 

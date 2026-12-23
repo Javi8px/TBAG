@@ -3,7 +3,9 @@
 
 #define MyAppName "TBAG"
 #define MyAppFullName "TBAG - TaskBar App Groups"
+#ifndef MyAppVersion
 #define MyAppVersion "1.1.0"
+#endif
 #define MyAppPublisher "TBAG"
 #define MyAppExeName "TBAG.exe"
 
@@ -416,6 +418,7 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:RunStart}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--startup"; Flags: nowait runhidden; Check: IsUpdateStart
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/f /im {#MyAppExeName}"; Flags: runhidden; RunOnceId: "StopTBAG"
@@ -539,6 +542,11 @@ begin
   end
   else if Choice = mrCancel then
     Result := False;
+end;
+
+function IsUpdateStart: Boolean;
+begin
+  Result := ExpandConstant('{param:AUTOSTART|0}') = '1';
 end;
 
 function IsDotNetDesktop10Installed: Boolean;

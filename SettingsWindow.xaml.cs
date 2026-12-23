@@ -138,6 +138,9 @@ public sealed partial class SettingsWindow : Window
         developer.Inlines.Add(new Run { Text = "Javi8px" });
         DevelopedByText.Inlines.Add(developer);
         CheckUpdatesButton.Content = Strings.T("check_updates");
+        InstallUpdateButton.Content = _availableUpdate is not null
+            ? Strings.F("update_install_version", _availableUpdate.LatestVersion)
+            : Strings.T("update_install_version_generic");
         DonateButton.Content = Strings.T("donate");
         LabelsStateText.Text = LabelsToggle.IsOn ? Strings.T("on") : Strings.T("off");
         HoverStateText.Text = HoverOpensToggle.IsOn ? Strings.T("on") : Strings.T("off");
@@ -933,20 +936,55 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
+    private UpdateInfo? _availableUpdate;
+
     private async void OnCheckUpdatesClicked(object sender, RoutedEventArgs e)
     {
         CheckUpdatesButton.IsEnabled = false;
+        InstallUpdateButton.Visibility = Visibility.Collapsed;
+        _availableUpdate = null;
         UpdateStatusText.Text = Strings.T("checking_updates");
         UpdateStatusText.Visibility = Visibility.Visible;
         try
         {
-            string result = await UpdateService.CheckForUpdatesAsync();
-            UpdateStatusText.Text = result;
-            Log.Info($"Update check: {result}");
+            UpdateInfo info = await UpdateService.CheckForUpdatesAsync();
+            UpdateStatusText.Text = info.Message;
+            Log.Info($"Update check: {info.Message}");
+            if (info.Available)
+            {
+                _availableUpdate = info;
+                InstallUpdateButton.Content = Strings.F("update_install_version", info.LatestVersion);
+                InstallUpdateButton.Visibility = Visibility.Visible;
+            }
         }
         finally
         {
             CheckUpdatesButton.IsEnabled = true;
+        }
+    }
+
+    private async void OnInstallUpdateClicked(object sender, RoutedEventArgs e)
+    {
+        if (_availableUpdate is not { Available: true } update) return;
+        CheckUpdatesButton.IsEnabled = false;
+        InstallUpdateButton.IsEnabled = false;
+        UpdateStatusText.Text = Strings.F("update_downloading_pct", 0);
+        UpdateStatusText.Visibility = Visibility.Visible;
+        try
+        {
+            var progress = new Progress<int>(pct =>
+                UpdateStatusText.Text = Strings.F("update_downloading_pct", pct));
+            string path = await UpdateService.DownloadInstallerAsync(update.DownloadUrl, update.LatestVersion, progress);
+            UpdateStatusText.Text = Strings.T("update_installing");
+            Log.Info($"Starting the installer for version {update.LatestVersion}.");
+            UpdateService.StartInstaller(path);
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not start the update.", ex);
+            UpdateStatusText.Text = Strings.T("update_install_failed");
+            CheckUpdatesButton.IsEnabled = true;
+            InstallUpdateButton.IsEnabled = true;
         }
     }
 
