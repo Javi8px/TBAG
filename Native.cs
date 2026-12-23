@@ -24,6 +24,7 @@ public static class Native
     public static readonly IntPtr HWND_TOPMOST = new(-1);
     public static readonly IntPtr HWND_TOP = IntPtr.Zero;
 
+    public const int SW_HIDE = 0;
     public const int SW_SHOWNOACTIVATE = 4;
     public const int SW_MINIMIZE = 6;
     public const int SW_SHOWNA = 8;
@@ -524,7 +525,7 @@ public static class Native
     }
 
     /// <summary>Moves a popup (for example a taskbar jump list) near a screen point, kept inside the work area.</summary>
-    public static void MoveWindowTo(IntPtr hwnd, int x, int y)
+    public static void MoveWindowTo(IntPtr hwnd, int x, int y, bool hideDuringMove = false)
     {
         if (hwnd == IntPtr.Zero || !GetWindowRect(hwnd, out RECT rect)) return;
         int w = rect.Width;
@@ -538,7 +539,9 @@ public static class Native
         if (y > maxY) y = Math.Max(minY, y - h);
         x = Math.Clamp(x, minX, maxX);
         y = Math.Clamp(y, minY, maxY);
-        SetWindowPos(hwnd, HWND_TOPMOST, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+        if (hideDuringMove) ShowWindow(hwnd, SW_HIDE);
+        SetWindowPos(hwnd, HWND_TOPMOST, x, y, 0, 0,
+            SWP_NOSIZE | SWP_NOACTIVATE | (hideDuringMove ? SWP_SHOWWINDOW : 0));
     }
 
     public static RECT GetMonitorWorkArea(IntPtr hwnd)

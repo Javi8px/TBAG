@@ -1401,14 +1401,14 @@ public sealed class TbagController
         _nativeMenuHwnd = jumpList;
         _menuOpen = true;
         _pendingJumpListUntil = default;
-        MoveJumpListToClickPoint(jumpList);
+        MoveJumpListToClickPoint(jumpList, hideDuringMove: true);
     }
 
-    private void MoveJumpListToClickPoint(IntPtr jumpList)
+    private void MoveJumpListToClickPoint(IntPtr jumpList, bool hideDuringMove)
     {
         if (!_hasJumpListMoveTo) return;
         _hasJumpListMoveTo = false;
-        Native.MoveWindowTo(jumpList, _jumpListMoveTo.X, _jumpListMoveTo.Y);
+        Native.MoveWindowTo(jumpList, _jumpListMoveTo.X, _jumpListMoveTo.Y, hideDuringMove);
     }
 
     private bool TryShowNativeAppMenu(AppInfo app, bool closePanels)
@@ -1429,20 +1429,28 @@ public sealed class TbagController
         _dock.HideDock();
         int centerX = rect.Left + rect.Width / 2;
         Native.RightClickAt(centerX, rect.Top + rect.Height / 2);
+        // The jump list is created a moment after the click. Wait for it in a tight loop so
+        // it can be hidden and moved to the panel before it shows at the taskbar.
+        IntPtr jumpList = IntPtr.Zero;
+        long deadline = Environment.TickCount64 + 350;
+        while (Environment.TickCount64 < deadline)
+        {
+            jumpList = Native.FindJumpListAbove(centerX, rect.Top);
+            if (jumpList != IntPtr.Zero) break;
+            Thread.Sleep(2);
+        }
         Native.SetCursorPos(original.X, original.Y);
         _dock.ShowDock();
-        // Check once now; the jump list usually appears a little later, so the tick keeps looking.
-        IntPtr jumpList = Native.FindJumpListAbove(centerX, rect.Top);
         if (jumpList != IntPtr.Zero)
         {
             // Keep the open panel alive while the native menu is shown.
             _nativeMenuHwnd = jumpList;
             _menuOpen = true;
-            MoveJumpListToClickPoint(jumpList);
+            MoveJumpListToClickPoint(jumpList, hideDuringMove: !closePanels);
         }
         else
         {
-            // The jump list can appear a few hundred ms after the click; keep checking briefly.
+            // The jump list can appear later still; keep checking on the tick.
             _pendingJumpListX = centerX;
             _pendingJumpListY = rect.Top;
             _pendingJumpListUntil = DateTime.UtcNow.AddMilliseconds(1800);
